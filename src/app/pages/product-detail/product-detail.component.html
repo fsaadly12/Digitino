@@ -1,0 +1,14 @@
+<div class="container" *ngIf="product">
+  <h1>{{product.title}}</h1>
+  <img [src]="product.image || 'assets/img/default.png'" alt="{{product.title}}" />
+  <p>{{product.description}}</p>
+  <p>Prix: {{product.price}} DT</p>
+  <button (click)="addToCart()">Ajouter au panier</button>
+</div>
+
+<div *ngIf="recommendations.length">
+  <h3>Produits similaires</h3>
+  <div class="grid">
+    <app-product-card *ngFor="let p of recommendations" [product]="p"></app-product-card>
+  </div>
+</div>

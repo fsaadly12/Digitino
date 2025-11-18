@@ -1,0 +1,11 @@
+/* cart.component.css */
+.container{padding:18px}
+.cart-item{display:flex;gap:12px;border:1px solid #e0e0e0;padding:12px;border-radius:6px;margin-bottom:12px}
+.cart-item .left img{width:110px;height:80px;object-fit:cover;border-radius:4px}
+.cart-item .right{flex:1}
+.controls{display:flex;gap:12px;align-items:center;margin-top:8px}
+.controls input{width:60px;padding:4px}
+.summary{margin-top:18px;padding:12px;border-top:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}
+.actions button{padding:8px 12px;border-radius:6px;border:none;cursor:pointer}
+.actions button:first-child{background:#f0f0f0}
+.actions button:last-child{background:#0d6efd;color:white}

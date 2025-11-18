@@ -1,0 +1,6 @@
+.container{padding:18px}
+.order-summary{border:1px solid #eee;padding:12px;border-radius:6px;margin-bottom:12px}
+.checkout-form input{display:block;width:100%;padding:8px;margin:6px 0;border:1px solid #ddd;border-radius:4px}
+.actions{display:flex;gap:12px;align-items:center;margin-top:10px}
+.actions button{background:#0d6efd;color:#fff;padding:8px 12px;border:none;border-radius:6px;cursor:pointer}
+.message{margin-top:10px;color:green}

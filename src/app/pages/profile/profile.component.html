@@ -1,0 +1,16 @@
+<div class="container">
+  <h1>Profil</h1>
+
+  <div *ngIf="user; else form">
+    <p>Bonjour, {{user.name}}</p>
+    <p>Email: {{user.email}}</p>
+    <button (click)="logout()">Se déconnecter</button>
+  </div>
+
+  <ng-template #form>
+    <p>Connectez-vous (mock):</p>
+    <input placeholder="Nom" [(ngModel)]="name" />
+    <input placeholder="Email" [(ngModel)]="email" />
+    <button (click)="login()">Se connecter</button>
+  </ng-template>
+</div>

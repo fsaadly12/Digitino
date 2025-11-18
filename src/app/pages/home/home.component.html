@@ -1,0 +1,9 @@
+<div class="container">
+  <h1>Bienvenue sur Digitino</h1>
+  <p>Vendez et achetez des cartes de jeu et e-books rapidement.</p>
+
+  <h2>Produits populaires</h2>
+  <div class="grid">
+    <app-product-card *ngFor="let p of products" [product]="p"></app-product-card>
+  </div>
+</div>

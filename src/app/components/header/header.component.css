@@ -1,0 +1,4 @@
+/* src/app/components/header/header.component.css */
+.app-header{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:#0d6efd;color:white}
+.app-header a{color:white;text-decoration:none;margin:0 8px}
+.logo a{font-weight:700;font-size:1.2rem}

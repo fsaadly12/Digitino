@@ -1,0 +1,42 @@
+<!-- src/app/pages/checkout/checkout.component.html -->
+<div class="container">
+
+  <div *ngIf="!items.length">
+    <p>Votre panier est vide. <a routerLink="/boutique">Retour à la boutique</a></p>
+  </div>
+
+  <div *ngIf="items.length">
+    <div class="order-summary">
+      <h3>Résumé de la commande</h3>
+      <ul>
+        <li *ngFor="let it of items">
+          {{ it.product.title }} — {{ it.quantity }} x {{ it.product.price }} DT
+        </li>
+      </ul>
+      <p><strong>Total : {{ total }} DT</strong></p>
+    </div>
+
+    <div class="checkout-form">
+      <h3>Informations de livraison</h3>
+
+      <label>Nom *</label>
+      <input [(ngModel)]="name" name="name" placeholder="Votre nom" />
+
+      <label>Email *</label>
+      <input [(ngModel)]="email" name="email" placeholder="Votre email" />
+
+      <label>Téléphone</label>
+      <input [(ngModel)]="phone" name="phone" placeholder="Téléphone" />
+
+      <label>Adresse</label>
+      <input [(ngModel)]="address" name="address" placeholder="Adresse de livraison" />
+
+      <div class="actions">
+        <button (click)="placeOrder()">Valider la commande</button>
+        <a routerLink="/panier">Modifier le panier</a>
+      </div>
+
+      <p class="message" *ngIf="message">{{ message }}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<!-- cart.component.html -->
+<div class="container">
+  <h1>Panier</h1>
+
+  <div *ngIf="items.length; else empty">
+    <div *ngFor="let it of items" class="cart-item">
+      <div class="left">
+        <img [src]="it.product.image || 'assets/img/default.png'" alt="{{it.product.title}}" />
+      </div>
+      <div class="right">
+        <h4>{{ it.product.title }}</h4>
+        <p>{{ it.product.description }}</p>
+        <p>Prix unitaire : {{ it.product.price }} DT</p>
+
+        <div class="controls">
+          <label>Quantité :
+            <input type="number" [value]="it.quantity"
+                   (change)="updateQty(it, $any($event.target).value)"
+                   min="1" />
+          </label>
+
+          <button (click)="remove(it)">Supprimer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary">
+      <h3>Total : {{ total }} DT</h3>
+      <div class="actions">
+        <button (click)="clear()">Vider le panier</button>
+        <button (click)="proceedToCheckout()">Commander</button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #empty>
+    <p>Votre panier est vide.</p>
+    <a routerLink="/boutique">Retour à la boutique</a>
+  </ng-template>
+</div>

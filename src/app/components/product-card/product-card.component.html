@@ -1,0 +1,9 @@
+<div class="card">
+  <img [src]="product.image || 'assets/img/default.png'" alt="{{product.title}}" />
+  <h3>{{product.title}}</h3>
+  <p>{{product.price}} DT</p>
+  <div class="actions">
+    <button [routerLink]="['/produit', product.id]">Détails</button>
+    <button (click)="add()">Ajouter au panier</button>
+  </div>
+</div>

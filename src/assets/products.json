@@ -1,0 +1,52 @@
+[
+  {
+    "id": "p1",
+    "title": "Carte PSN 50DT",
+    "description": "Code de recharge PlayStation.",
+    "price": 50,
+    "category": "cartes",
+    "tags": ["ps", "cadeau"],
+    "stock": 10,
+    "image": "assets/img/psn50.jpg"
+  },
+  {
+    "id": "p2",
+    "title": "Ebook TypeScript Débutant",
+    "description": "Un ebook simple pour apprendre TypeScript.",
+    "price": 25,
+    "category": "ebooks",
+    "tags": ["code", "ts"],
+    "stock": 20,
+    "image": "assets/img/tsbook.jpg"
+  },
+  {
+    "id": "p3",
+    "title": "Valorant 100 RP",
+    "description": "Recharge pour le jeu Valorant.",
+    "price": 15,
+    "category": "jeux",
+    "tags": ["valorant", "rp"],
+    "stock": 50,
+    "image": "assets/img/valorant100.jpg"
+  },
+  {
+    "id": "p4",
+    "title": "Carte Xbox Live 40DT",
+    "description": "Code de recharge Xbox.",
+    "price": 40,
+    "category": "cartes",
+    "tags": ["xbox", "cadeau"],
+    "stock": 12,
+    "image": "assets/img/xbox40.jpg"
+  },
+  {
+    "id": "p5",
+    "title": "Ebook HTML & CSS",
+    "description": "Un ebook pour débuter le développement web.",
+    "price": 18,
+    "category": "ebooks",
+    "tags": ["web", "html", "css"],
+    "stock": 30,
+    "image": "assets/img/htmlcss.jpg"
+  }
+]
