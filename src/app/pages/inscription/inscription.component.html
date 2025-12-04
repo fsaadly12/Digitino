@@ -1,0 +1,22 @@
+<div class="container">
+  <h1>Inscription</h1>
+
+  <div class="form">
+    <label>Nom *</label>
+    <input [(ngModel)]="name" name="name" placeholder="Votre nom" />
+
+    <label>Email *</label>
+    <input [(ngModel)]="email" name="email" placeholder="Votre email" />
+
+    <label>Mot de passe (optionnel)</label>
+    <input type="password" [(ngModel)]="password" name="password" placeholder="Mot de passe" />
+
+    <button (click)="register()">Créer un compte</button>
+
+    <p class="msg" *ngIf="message">{{ message }}</p>
+
+    <p>Vous avez déjà un compte ?
+      <a routerLink="/profil">Se connecter</a>
+    </p>
+  </div>
+</div>

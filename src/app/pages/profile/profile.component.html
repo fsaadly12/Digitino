@@ -1,16 +1,72 @@
 <div class="container">
-  <h1>Profil</h1>
 
-  <div *ngIf="user; else form">
-    <p>Bonjour, {{user.name}}</p>
-    <p>Email: {{user.email}}</p>
-    <button (click)="logout()">Se déconnecter</button>
+  <div *ngIf="user; else loginBox">
+
+    <div class="profile-info">
+      <h1>Profil</h1>
+      <p>Bonjour, {{ user?.name }}</p>
+      <p>Email : {{ user?.email }}</p>
+      <button (click)="logout()">Se déconnecter</button>
+    </div>
+
+    <h2>Mes commandes</h2>
+
+    <div class="order-list" *ngIf="orders.length; else noOrders">
+      <div class="order-card" *ngFor="let o of orders">
+        <div class="order-header">
+          <div>
+            <span class="order-id">#{{ o.id }}</span>
+            <span class="order-date">{{ o.createdAt | date:'short' }}</span>
+          </div>
+
+          <span class="order-status" [ngClass]="o.status">
+            {{ o.status === 'pending' ? 'En attente'
+              : o.status === 'confirmed' ? 'Confirmée'
+              : 'Annulée' }}
+          </span>
+        </div>
+
+        <div class="order-body">
+          <div class="order-total">
+            Total : <strong>{{ o.total }} DT</strong>
+          </div>
+
+          <ul class="order-items">
+            <li *ngFor="let it of o.items">
+              <span class="item-title">{{ it.title }}</span>
+              <span class="item-qty">{{ it.quantity }} × {{ it.price }} DT</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noOrders>
+      <p>Vous n'avez pas encore de commandes.</p>
+    </ng-template>
+
   </div>
 
-  <ng-template #form>
-    <p>Connectez-vous (mock):</p>
-    <input placeholder="Nom" [(ngModel)]="name" />
-    <input placeholder="Email" [(ngModel)]="email" />
-    <button (click)="login()">Se connecter</button>
+  <!-- الفورم متاع ال login -->
+  <ng-template #loginBox>
+    <div class="login-box">
+      <h1>Profil</h1>
+      <p>Connectez-vous pour voir vos commandes.</p>
+
+      <label>Email</label>
+      <input [(ngModel)]="emailForLogin" name="loginEmail" />
+
+      <label>Mot de passe</label>
+      <input type="password" [(ngModel)]="passwordForLogin" name="loginPassword" />
+
+      <button (click)="login()">Se connecter</button>
+
+      <p *ngIf="loginMessage">{{ loginMessage }}</p>
+
+      <p>Pas de compte ?
+        <a routerLink="/inscription">Créer un compte</a>
+      </p>
+    </div>
   </ng-template>
+
 </div>

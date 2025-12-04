@@ -30,6 +30,6 @@ export interface Order {
   items: OrderItem[];
   total: number;
   createdAt: string;
-  status: 'pending' | 'confirmed';
+  status: 'pending' | 'confirmed' | 'cancelled';
 }
 

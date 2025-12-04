@@ -1,4 +1,3 @@
-// src/app/components/product-card/product-card.component.ts
 import { Component, Input } from '@angular/core';
 import { Product } from '../../models';
 import { CartService } from '../../core/cart.service';
@@ -10,6 +9,13 @@ import { CartService } from '../../core/cart.service';
 })
 export class ProductCardComponent {
   @Input() product!: Product;
+  added = false;
+
   constructor(private cart: CartService) {}
-  add(){ this.cart.add(this.product, 1); }
+
+  add(){
+    this.cart.add(this.product, 1);
+    this.added = true;
+    setTimeout(() => this.added = false, 1200);
+  }
 }

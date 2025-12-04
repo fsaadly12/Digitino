@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { CartService } from '../../core/cart.service';
 import { OrderService } from '../../core/order.service';
 import { CartItem, OrderItem, Order } from '../../models';
+import { AuthService } from '../../core/auth.service';
 
 @Component({
   selector: 'app-checkout',
@@ -22,17 +23,24 @@ export class CheckoutComponent implements OnInit {
   message = '';
 
   constructor(
-    private cart: CartService,
-    private orderService: OrderService,
-    private router: Router
-  ) {}
+  private cart: CartService,
+  private orderService: OrderService,
+  private router: Router,
+  private auth: AuthService
+) {}
 
   ngOnInit(): void {
-    this.cart.items$.subscribe(list => {
-      this.items = list;
-      this.total = list.reduce((s, i) => s + i.product.price * i.quantity, 0);
-    });
+  this.cart.items$.subscribe(list => {
+    this.items = list;
+    this.total = list.reduce((s, i) => s + i.product.price * i.quantity, 0);
+  });
+
+  const user = this.auth.getCurrentUser();
+  if (user) {
+    this.name = user.name;
+    this.email = user.email;
   }
+}
 
   placeOrder() {
     if (!this.name || !this.email) {

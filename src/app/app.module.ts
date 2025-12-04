@@ -16,7 +16,11 @@ import { ShopComponent } from './pages/shop/shop.component';
 import { ProductDetailComponent } from './pages/product-detail/product-detail.component';
 import { CartComponent } from './pages/cart/cart.component';
 import { ProfileComponent } from './pages/profile/profile.component';
-import { CheckoutComponent } from './pages/checkout/checkout.component'; // <-- assure-toi que le chemin est correct
+import { CheckoutComponent } from './pages/checkout/checkout.component';
+import { InscriptionComponent } from './pages/inscription/inscription.component';
+import { AdminComponent } from './pages/admin/admin.component';
+import { ContactComponent } from './pages/contact/contact.component';
+import { AproposComponent } from './pages/apropos/apropos.component'; // <-- assure-toi que le chemin est correct
 
 @NgModule({
   declarations: [
@@ -29,7 +33,11 @@ import { CheckoutComponent } from './pages/checkout/checkout.component'; // <-- 
     ProductDetailComponent,
     CartComponent,
     ProfileComponent,
-    CheckoutComponent
+    CheckoutComponent,
+    InscriptionComponent,
+    AdminComponent,
+    ContactComponent,
+    AproposComponent
   ],
   imports: [
     BrowserModule,

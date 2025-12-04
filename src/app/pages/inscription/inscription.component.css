@@ -1,0 +1,4 @@
+.container{padding:18px}
+.form input{display:block;width:100%;padding:8px;margin:6px 0;border:1px solid #ddd;border-radius:4px}
+.form button{margin-top:8px;padding:8px 12px;border:none;border-radius:6px;background:#0d6efd;color:#fff;cursor:pointer}
+.msg{margin-top:8px;color:green}

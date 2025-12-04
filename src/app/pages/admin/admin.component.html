@@ -1,0 +1,111 @@
+<div class="container">
+  <h1>Administration Digitino</h1>
+
+  <!-- FORMULAIRE PRODUIT -->
+  <h2>Gestion des produits</h2>
+  <div class="admin-form">
+    <label>Titre *</label>
+    <input [(ngModel)]="title" name="title" />
+
+    <label>Description</label>
+    <input [(ngModel)]="description" name="description" />
+
+    <label>Prix *</label>
+    <input type="number" [(ngModel)]="price" name="price" />
+
+    <label>Catégorie *</label>
+    <input [(ngModel)]="category" name="category" placeholder="cartes, ebooks, jeux..." />
+
+    <label>Tags (séparés par des virgules)</label>
+    <input [(ngModel)]="tags" name="tags" />
+
+    <label>Stock</label>
+    <input type="number" [(ngModel)]="stock" name="stock" />
+
+    <label>URL de l'image</label>
+    <input [(ngModel)]="imageUrl" name="imageUrl" placeholder="URL ou chemin de l'image" />
+
+    <button (click)="addOrUpdateProduct()">
+      {{ editingId ? 'Mettre à jour le produit' : 'Ajouter le produit' }}
+    </button>
+
+    <p *ngIf="message">{{ message }}</p>
+  </div>
+
+  <!-- LISTE DES PRODUITS -->
+  <h3>Liste des produits</h3>
+  <ng-container *ngIf="products.length; else noProducts">
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Titre</th>
+          <th>Prix</th>
+          <th>Catégorie</th>
+          <th>Stock</th>
+          <th>Origine</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of products">
+          <td>
+            <img [src]="p.image || 'https://via.placeholder.com/80x60?text=Img'"
+                 alt="{{p.title}}" style="width:80px;height:60px;object-fit:cover;border-radius:4px;">
+          </td>
+          <td>{{ p.title }}</td>
+          <td>{{ p.price }} DT</td>
+          <td>{{ p.category }}</td>
+          <td>{{ p.stock }}</td>
+          <td>{{ p.id.startsWith('extra-') ? 'Admin' : 'Base' }}</td>
+          <td>
+            <button (click)="startEdit(p)">Modifier</button>
+            <button (click)="deleteProduct(p)">Supprimer</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+  <ng-template #noProducts>
+    <p>Aucun produit pour le moment.</p>
+  </ng-template>
+
+  <!-- COMMANDES -->
+  <h2>Commandes des clients</h2>
+  <ng-container *ngIf="orders.length; else noOrders">
+    <div *ngFor="let o of orders" class="order-card">
+      <p><strong>Client :</strong> {{ o.name }} ({{ o.email }})</p>
+      <p><strong>Date :</strong> {{ o.createdAt | date:'short' }}</p>
+      <p><strong>Total :</strong> {{ o.total }} DT</p>
+      <p><strong>Status :</strong> {{ o.status }}</p>
+      <ul>
+        <li *ngFor="let it of o.items">
+          {{ it.title }} — {{ it.quantity }} x {{ it.price }} DT
+        </li>
+      </ul>
+      <div class="status-buttons">
+        <button (click)="updateOrderStatus(o, 'pending')">En attente</button>
+        <button (click)="updateOrderStatus(o, 'confirmed')">Confirmée</button>
+        <button (click)="updateOrderStatus(o, 'cancelled')">Annulée</button>
+      </div>
+    </div>
+  </ng-container>
+  <ng-template #noOrders>
+    <p>Aucune commande pour le moment.</p>
+  </ng-template>
+
+  <!-- CLIENTS -->
+  <h2>Clients enregistrés</h2>
+  <ng-container *ngIf="clients.length; else noClients">
+    <div class="clients-list">
+      <ul>
+        <li *ngFor="let c of clients">
+          {{ c.name }} — {{ c.email }}
+        </li>
+      </ul>
+    </div>
+  </ng-container>
+  <ng-template #noClients>
+    <p>Aucun client pour le moment.</p>
+  </ng-template>
+</div>

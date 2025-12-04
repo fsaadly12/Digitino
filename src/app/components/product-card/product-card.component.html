@@ -6,4 +6,7 @@
     <button [routerLink]="['/produit', product.id]">Détails</button>
     <button (click)="add()">Ajouter au panier</button>
   </div>
+  <div class="added-msg" *ngIf="added">
+    ✅ Ajouté au panier
+  </div>
 </div>

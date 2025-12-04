@@ -1,0 +1,166 @@
+.container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* USER BOX */
+.profile-info {
+  padding: 20px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e4e4e4;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin-bottom: 25px;
+}
+
+.profile-info p {
+  margin: 6px 0;
+  font-size: 1rem;
+}
+
+/* LOGIN FORM */
+.login-box {
+  max-width: 420px;
+  margin: auto;
+  padding: 20px;
+  margin-top: 12px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e4e4e4;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 12px;
+  transition: 0.2s;
+}
+
+.login-box input:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 4px rgba(13,110,253,0.3);
+}
+
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  background: #0d6efd;
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.login-box button:hover {
+  opacity: 0.9;
+}
+
+/* ORDER LIST */
+.order-card {
+  margin-top: 10px;
+  border-radius: 10px;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.order-card ul {
+  margin-top: 8px;
+  padding-left: 20px;
+}
+/* Liste des commandes */
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.order-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid #e3e3e3;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.order-id {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.order-date {
+  font-size: 0.8rem;
+  color: #666;
+  margin-left: 8px;
+}
+
+.order-status {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}
+
+/* couleurs selon le statut */
+.order-status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.order-status.confirmed {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+.order-status.cancelled {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.order-total {
+  margin-bottom: 6px;
+}
+
+.order-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.order-items li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  padding: 3px 0;
+  border-top: 1px dashed #eee;
+}
+
+.order-items li:first-child {
+  border-top: none;
+}
+
+.item-title {
+  max-width: 70%;
+}
+
+.item-qty {
+  font-weight: 500;
+}

@@ -1,22 +1,27 @@
-<!-- cart.component.html -->
 <div class="container">
   <h1>Panier</h1>
 
   <div *ngIf="items.length; else empty">
     <div *ngFor="let it of items" class="cart-item">
       <div class="left">
-        <img [src]="it.product.image || 'assets/img/default.png'" alt="{{it.product.title}}" />
+        <img
+          [src]="it.product.image || 'https://via.placeholder.com/80x60?text=Img'"
+          alt="{{ it.product.title }}"
+        />
       </div>
+
       <div class="right">
         <h4>{{ it.product.title }}</h4>
-        <p>{{ it.product.description }}</p>
-        <p>Prix unitaire : {{ it.product.price }} DT</p>
+        <p>Prix : {{ it.product.price }} DT</p>
 
         <div class="controls">
           <label>Quantité :
-            <input type="number" [value]="it.quantity"
-                   (change)="updateQty(it, $any($event.target).value)"
-                   min="1" />
+            <input
+              type="number"
+              [value]="it.quantity"
+              (change)="updateQty(it, $any($event.target).value)"
+              min="1"
+            />
           </label>
 
           <button (click)="remove(it)">Supprimer</button>
